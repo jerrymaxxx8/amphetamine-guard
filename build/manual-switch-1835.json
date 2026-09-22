@@ -1,0 +1,143 @@
+{
+  "began" : "2026-09-22T10:35:52.426Z",
+  "ended" : "2026-09-22T10:36:57.437Z",
+  "events" : [
+    {
+      "assertionIdentity" : "459759069271112",
+      "assertions" : [
+        "459759069271112"
+      ],
+      "confirmed" : true,
+      "daemonStarts" : 1,
+      "gate" : true,
+      "lidClosed" : false,
+      "phase" : "active",
+      "readyPID" : 41931,
+      "time" : "2026-09-22T10:35:52.432Z",
+      "token" : "491ADCA3-3A75-472F-BA65-B0B710F1ED7F",
+      "watcherAlive" : true
+    },
+    {
+      "assertionIdentity" : "459759069271112",
+      "assertions" : [
+        "459759069271112"
+      ],
+      "confirmed" : true,
+      "daemonStarts" : 1,
+      "gate" : true,
+      "lidClosed" : true,
+      "phase" : "active",
+      "readyPID" : 41931,
+      "time" : "2026-09-22T10:35:53.679Z",
+      "token" : "491ADCA3-3A75-472F-BA65-B0B710F1ED7F",
+      "watcherAlive" : true
+    },
+    {
+      "assertionIdentity" : "459759069271112",
+      "assertions" : [
+        "459759069271112"
+      ],
+      "confirmed" : true,
+      "daemonStarts" : 1,
+      "gate" : true,
+      "lidClosed" : false,
+      "phase" : "active",
+      "readyPID" : 41931,
+      "time" : "2026-09-22T10:35:54.932Z",
+      "token" : "491ADCA3-3A75-472F-BA65-B0B710F1ED7F",
+      "watcherAlive" : true
+    },
+    {
+      "assertionIdentity" : "459759069271112",
+      "assertions" : [
+
+      ],
+      "confirmed" : true,
+      "daemonStarts" : 1,
+      "gate" : true,
+      "lidClosed" : false,
+      "phase" : "active",
+      "readyPID" : 41931,
+      "time" : "2026-09-22T10:35:58.074Z",
+      "token" : "491ADCA3-3A75-472F-BA65-B0B710F1ED7F",
+      "watcherAlive" : true
+    },
+    {
+      "assertionIdentity" : "459759069271112",
+      "assertions" : [
+
+      ],
+      "confirmed" : true,
+      "daemonStarts" : 1,
+      "gate" : true,
+      "lidClosed" : false,
+      "phase" : "stopping",
+      "readyPID" : 0,
+      "time" : "2026-09-22T10:35:58.177Z",
+      "token" : "491ADCA3-3A75-472F-BA65-B0B710F1ED7F",
+      "watcherAlive" : false
+    },
+    {
+      "assertions" : [
+
+      ],
+      "gate" : false,
+      "lidClosed" : false,
+      "time" : "2026-09-22T10:35:58.283Z",
+      "token" : null,
+      "watcherAlive" : false
+    },
+    {
+      "assertions" : [
+        "459814903845966"
+      ],
+      "gate" : false,
+      "lidClosed" : false,
+      "time" : "2026-09-22T10:36:02.240Z",
+      "token" : null,
+      "watcherAlive" : false
+    },
+    {
+      "assertionIdentity" : "459814903845966",
+      "assertions" : [
+        "459814903845966"
+      ],
+      "confirmed" : true,
+      "daemonStarts" : 1,
+      "gate" : true,
+      "lidClosed" : false,
+      "phase" : "active",
+      "readyPID" : 41980,
+      "time" : "2026-09-22T10:36:04.957Z",
+      "token" : "1E81BF79-DD51-4FC8-9570-D1D4C8B77312",
+      "watcherAlive" : true
+    },
+    {
+      "assertionIdentity" : "459814903845966",
+      "assertions" : [
+
+      ],
+      "confirmed" : true,
+      "daemonStarts" : 1,
+      "gate" : true,
+      "lidClosed" : false,
+      "phase" : "active",
+      "readyPID" : 41980,
+      "time" : "2026-09-22T10:36:05.374Z",
+      "token" : "1E81BF79-DD51-4FC8-9570-D1D4C8B77312",
+      "watcherAlive" : true
+    },
+    {
+      "assertions" : [
+
+      ],
+      "gate" : false,
+      "lidClosed" : false,
+      "time" : "2026-09-22T10:36:05.482Z",
+      "token" : null,
+      "watcherAlive" : false
+    }
+  ],
+  "intervalSeconds" : 0.10000000000000001,
+  "samples" : 622
+}

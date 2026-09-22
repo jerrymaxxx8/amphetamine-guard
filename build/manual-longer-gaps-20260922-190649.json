@@ -1,0 +1,349 @@
+{
+  "began": "2026-09-22T19:03:49.370970+08:00",
+  "ended": "2026-09-22T19:06:49.555866+08:00",
+  "samples": 357,
+  "sampleIntervalSeconds": 0.5,
+  "changes": [
+    {
+      "time": "2026-09-22T19:03:49.384846+08:00",
+      "state": {
+        "activeAssertion": false,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": false,
+        "recoveryPending": false,
+        "session": null,
+        "sleepDisabled": false
+      }
+    },
+    {
+      "time": "2026-09-22T19:04:16.146942+08:00",
+      "state": {
+        "activeAssertion": true,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": true,
+        "recoveryPending": false,
+        "session": null,
+        "sleepDisabled": false
+      }
+    },
+    {
+      "time": "2026-09-22T19:04:17.652468+08:00",
+      "state": {
+        "activeAssertion": true,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": true,
+        "recoveryPending": false,
+        "session": {
+          "assertionIdentity": "464693986694464",
+          "began": 108196.67693033334,
+          "boot": "EEB1A4CB-B1B0-4A26-B635-6F4BA063F45D",
+          "budget": {
+            "recent": [],
+            "total": 0
+          },
+          "confirmed": false,
+          "daemonStarts": 0,
+          "ownerPID": 1047,
+          "ownerStarted": 1789874389.1877792,
+          "phase": "active",
+          "readyPID": 0,
+          "token": "0DB4F228-D9CA-4836-908D-8A485AE14B6A",
+          "version": 1
+        },
+        "sleepDisabled": true,
+        "watcherAlive": false
+      }
+    },
+    {
+      "time": "2026-09-22T19:04:18.163928+08:00",
+      "state": {
+        "activeAssertion": true,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": true,
+        "recoveryPending": false,
+        "session": {
+          "assertionIdentity": "464693986694464",
+          "began": 108196.67693033334,
+          "boot": "EEB1A4CB-B1B0-4A26-B635-6F4BA063F45D",
+          "budget": {
+            "recent": [],
+            "total": 0
+          },
+          "confirmed": true,
+          "daemonStarts": 1,
+          "ownerPID": 1047,
+          "ownerStarted": 1789874389.1877792,
+          "phase": "active",
+          "readyPID": 42875,
+          "token": "0DB4F228-D9CA-4836-908D-8A485AE14B6A",
+          "version": 1
+        },
+        "sleepDisabled": true,
+        "watcherAlive": true
+      }
+    },
+    {
+      "time": "2026-09-22T19:04:28.256055+08:00",
+      "state": {
+        "activeAssertion": false,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": false,
+        "recoveryPending": false,
+        "session": null,
+        "sleepDisabled": false
+      }
+    },
+    {
+      "time": "2026-09-22T19:04:40.373759+08:00",
+      "state": {
+        "activeAssertion": true,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": true,
+        "recoveryPending": false,
+        "session": null,
+        "sleepDisabled": false
+      }
+    },
+    {
+      "time": "2026-09-22T19:04:42.898303+08:00",
+      "state": {
+        "activeAssertion": true,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": true,
+        "recoveryPending": false,
+        "session": {
+          "assertionIdentity": "464797065909571",
+          "began": 108221.66553766667,
+          "boot": "EEB1A4CB-B1B0-4A26-B635-6F4BA063F45D",
+          "budget": {
+            "recent": [],
+            "total": 0
+          },
+          "confirmed": true,
+          "daemonStarts": 1,
+          "ownerPID": 1047,
+          "ownerStarted": 1789874389.1877792,
+          "phase": "active",
+          "readyPID": 42968,
+          "token": "331311B0-5E62-467D-A051-1D80B6C12853",
+          "version": 1
+        },
+        "sleepDisabled": true,
+        "watcherAlive": true
+      }
+    },
+    {
+      "time": "2026-09-22T19:04:54.005484+08:00",
+      "state": {
+        "activeAssertion": false,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": false,
+        "recoveryPending": false,
+        "session": null,
+        "sleepDisabled": false
+      }
+    },
+    {
+      "time": "2026-09-22T19:05:05.101191+08:00",
+      "state": {
+        "activeAssertion": true,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": true,
+        "recoveryPending": false,
+        "session": null,
+        "sleepDisabled": false
+      }
+    },
+    {
+      "time": "2026-09-22T19:05:17.214439+08:00",
+      "state": {
+        "activeAssertion": false,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": false,
+        "recoveryPending": false,
+        "session": null,
+        "sleepDisabled": false
+      }
+    },
+    {
+      "time": "2026-09-22T19:05:32.352104+08:00",
+      "state": {
+        "activeAssertion": true,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": true,
+        "recoveryPending": false,
+        "session": null,
+        "sleepDisabled": false
+      }
+    },
+    {
+      "time": "2026-09-22T19:05:32.857119+08:00",
+      "state": {
+        "activeAssertion": true,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": true,
+        "recoveryPending": false,
+        "session": {
+          "assertionIdentity": "465016109241676",
+          "began": 108271.66728679168,
+          "boot": "EEB1A4CB-B1B0-4A26-B635-6F4BA063F45D",
+          "budget": {
+            "recent": [],
+            "total": 0
+          },
+          "confirmed": true,
+          "daemonStarts": 1,
+          "ownerPID": 1047,
+          "ownerStarted": 1789874389.1877792,
+          "phase": "active",
+          "readyPID": 43121,
+          "token": "FE0AD4B1-EB11-499D-93E1-D00CAFE145FA",
+          "version": 1
+        },
+        "sleepDisabled": true,
+        "watcherAlive": true
+      }
+    },
+    {
+      "time": "2026-09-22T19:05:45.476868+08:00",
+      "state": {
+        "activeAssertion": false,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": false,
+        "recoveryPending": false,
+        "session": null,
+        "sleepDisabled": false
+      }
+    },
+    {
+      "time": "2026-09-22T19:05:57.102036+08:00",
+      "state": {
+        "activeAssertion": true,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": true,
+        "recoveryPending": false,
+        "session": null,
+        "sleepDisabled": false
+      }
+    },
+    {
+      "time": "2026-09-22T19:05:57.591899+08:00",
+      "state": {
+        "activeAssertion": true,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": true,
+        "recoveryPending": false,
+        "session": {
+          "assertionIdentity": "465123483424080",
+          "began": 108296.32944275001,
+          "boot": "EEB1A4CB-B1B0-4A26-B635-6F4BA063F45D",
+          "budget": {
+            "recent": [],
+            "total": 0
+          },
+          "confirmed": true,
+          "daemonStarts": 1,
+          "ownerPID": 1047,
+          "ownerStarted": 1789874389.1877792,
+          "phase": "active",
+          "readyPID": 43213,
+          "token": "CFF37D31-1D92-42FC-8E26-D33624FEB188",
+          "version": 1
+        },
+        "sleepDisabled": true,
+        "watcherAlive": true
+      }
+    },
+    {
+      "time": "2026-09-22T19:06:11.722140+08:00",
+      "state": {
+        "activeAssertion": false,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": false,
+        "recoveryPending": false,
+        "session": {
+          "assertionIdentity": "465123483424080",
+          "began": 108296.32944275001,
+          "boot": "EEB1A4CB-B1B0-4A26-B635-6F4BA063F45D",
+          "budget": {
+            "recent": [],
+            "total": 0
+          },
+          "confirmed": true,
+          "daemonStarts": 1,
+          "ownerPID": 1047,
+          "ownerStarted": 1789874389.1877792,
+          "phase": "active",
+          "readyPID": 43213,
+          "token": "CFF37D31-1D92-42FC-8E26-D33624FEB188",
+          "version": 1
+        },
+        "sleepDisabled": true,
+        "watcherAlive": true
+      }
+    },
+    {
+      "time": "2026-09-22T19:06:12.229969+08:00",
+      "state": {
+        "activeAssertion": false,
+        "amphetaminePID": 1047,
+        "conflictBlocked": false,
+        "lidClosed": false,
+        "markerExists": false,
+        "recoveryPending": false,
+        "session": null,
+        "sleepDisabled": false
+      }
+    }
+  ],
+  "guardEvents": [
+    "2026-09-22T11:04:17Z start token=0DB4F228-D9CA-4836-908D-8A485AE14B6A owner=1047",
+    "2026-09-22T11:04:17Z ready token=0DB4F228-D9CA-4836-908D-8A485AE14B6A pid=42875 launch=1",
+    "2026-09-22T11:04:28Z stop token=0DB4F228-D9CA-4836-908D-8A485AE14B6A reason=PowerProtect-disable restored=0 retakes=0 stateSaved=true",
+    "2026-09-22T11:04:28Z end-sleep token=0DB4F228-D9CA-4836-908D-8A485AE14B6A skipped=lid-open",
+    "2026-09-22T11:04:42Z start token=331311B0-5E62-467D-A051-1D80B6C12853 owner=1047",
+    "2026-09-22T11:04:42Z ready token=331311B0-5E62-467D-A051-1D80B6C12853 pid=42968 launch=1",
+    "2026-09-22T11:04:53Z stop token=331311B0-5E62-467D-A051-1D80B6C12853 reason=PowerProtect-disable restored=0 retakes=0 stateSaved=true",
+    "2026-09-22T11:04:53Z end-sleep token=331311B0-5E62-467D-A051-1D80B6C12853 skipped=lid-open",
+    "2026-09-22T11:05:32Z start token=FE0AD4B1-EB11-499D-93E1-D00CAFE145FA owner=1047",
+    "2026-09-22T11:05:32Z ready token=FE0AD4B1-EB11-499D-93E1-D00CAFE145FA pid=43121 launch=1",
+    "2026-09-22T11:05:45Z stop token=FE0AD4B1-EB11-499D-93E1-D00CAFE145FA reason=PowerProtect-disable restored=0 retakes=0 stateSaved=true",
+    "2026-09-22T11:05:45Z end-sleep token=FE0AD4B1-EB11-499D-93E1-D00CAFE145FA skipped=lid-open",
+    "2026-09-22T11:05:57Z start token=CFF37D31-1D92-42FC-8E26-D33624FEB188 owner=1047",
+    "2026-09-22T11:05:57Z ready token=CFF37D31-1D92-42FC-8E26-D33624FEB188 pid=43213 launch=1",
+    "2026-09-22T11:06:11Z stop token=CFF37D31-1D92-42FC-8E26-D33624FEB188 reason=PowerProtect-disable restored=0 retakes=0 stateSaved=true",
+    "2026-09-22T11:06:11Z end-sleep token=CFF37D31-1D92-42FC-8E26-D33624FEB188 skipped=lid-open"
+  ]
+}
