@@ -1,0 +1,10 @@
+# Compiled helpers and machine-specific files: rebuild with the commands in README
+build/*
+!build/*.json
+!build/powerProtect.applescript
+
+# Local snapshots: an earlier build kept beside the project, and what rollback.py removes
+backups/before-*/
+backups/removed-guard-*/
+
+.DS_Store

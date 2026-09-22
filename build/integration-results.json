@@ -1,0 +1,29 @@
+{
+  "override": {
+    "restored": true,
+    "observed_zero": true,
+    "ms_from_command_start": 79.199,
+    "ms_after_command": 61.064
+  },
+  "crash_recovery": {
+    "same_token": true,
+    "budget_preserved": true,
+    "daemon_starts": 2
+  },
+  "rate_limit": {
+    "prior_history_injected": true,
+    "sixth_override_stopped": true,
+    "repeated_enable_rejected_without_log_writes": true
+  },
+  "new_session_resets_latch": true,
+  "manual_end": {
+    "activeAssertion": false,
+    "amphetaminePID": 1047,
+    "conflictBlocked": false,
+    "lidClosed": false,
+    "markerExists": false,
+    "recoveryPending": false,
+    "session": null,
+    "sleepDisabled": false
+  }
+}

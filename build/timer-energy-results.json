@@ -1,0 +1,24 @@
+{
+  "pid": 39297,
+  "seconds": 90.001,
+  "cpu_ms": 0.374,
+  "cpu_percent_one_core": 0.000416,
+  "disk_read_bytes": 0,
+  "disk_write_bytes": 0,
+  "interrupt_wakeups": 19,
+  "idle_wakeups": 9,
+  "physical_footprint_bytes": 3998248,
+  "steady_log_unchanged": true,
+  "steady_state_file_unchanged": true,
+  "timer_ended_seconds": 120.305,
+  "final": {
+    "activeAssertion": false,
+    "amphetaminePID": 1047,
+    "conflictBlocked": false,
+    "lidClosed": false,
+    "markerExists": false,
+    "recoveryPending": false,
+    "session": null,
+    "sleepDisabled": false
+  }
+}
