@@ -47,18 +47,9 @@ func assertionIdentity(_ pid: Int32) -> String? {
     var unmanaged: Unmanaged<CFDictionary>?
     guard IOPMCopyAssertionsByProcess(&unmanaged) == kIOReturnSuccess, let unmanaged else { return nil }
     let all = unmanaged.takeRetainedValue() as NSDictionary
-    let assertions = all[NSNumber(value: pid)] as? [[String: Any]] ?? []
-    let active = assertions.filter {
-        (($0["AssertLevel"] as? NSNumber)?.intValue ?? 0) > 0 &&
-        ["PreventUserIdleSystemSleep", "PreventSystemSleep", "NoIdleSleepAssertion"].contains($0["AssertType"] as? String ?? "")
-    }
-    return active.compactMap { item -> String? in
-        if let id = item["GlobalUniqueID"] as? NSNumber { return id.stringValue }
-        if let id = item["AssertionId"] as? NSNumber, let when = item["AssertStartWhen"] as? Date {
-            return "\(id):\(when.timeIntervalSince1970)"
-        }
-        return nil
-    }.sorted().joined(separator: ",")
+    guard let value = all[NSNumber(value: pid)] else { return "" }
+    guard let assertions = value as? [[String: Any]] else { return nil }
+    return sleepAssertionIdentity(assertions)
 }
 func activeAssertion(_ pid: Int32) -> Bool? {
     assertionIdentity(pid).map { !$0.isEmpty }
@@ -168,6 +159,31 @@ func retireDemand(to path: String) throws {
         try require(rename(statePath, path) == 0, "cannot-disarm-demand")
     }
 }
+func sleepAfterEndLocked(_ session: Session, reason: String) {
+    guard isSessionEnd(reason), session.phase == "active" else { return }
+    let connection = IOPMFindPowerManagement(mach_port_t(MACH_PORT_NULL))
+    defer { if connection != 0 { IOServiceClose(connection) } }
+    let outcome = completeEndSleep(reason: reason, wasActive: true, snapshot: {
+        let app = owner()
+        let active = app.map { activeAssertion($0.processIdentifier) } ?? false
+        // Read lid last, as close to the sleep request as practical.
+        return EndSleepSnapshot(sameBoot: session.boot == bootID(),
+                                sessionPresent: fm.fileExists(atPath: statePath),
+                                amphetamineActive: active,
+                                sleepDisabled: rootBool("SleepDisabled"),
+                                lidClosed: rootBool("AppleClamshellState"))
+    }, request: {
+        guard connection != 0 else { return kIOReturnNotOpen }
+        return IOPMSleepSystem(connection)
+    })
+    switch outcome {
+    case .skipped(let why): log("end-sleep token=\(session.token) skipped=\(why)")
+    case .requested(let code):
+        // API acceptance is not proof the machine finished sleeping. Correlate
+        // this event with powerd's sleep/wake log during the real closed-lid test.
+        log("end-sleep token=\(session.token) requested result=\(code)")
+    }
+}
 // Match the original Power Protect contract: ending its session restores 0.
 // This global bool cannot encode third-party ownership; it is not a multi-app lock.
 func finishLocked(_ session: Session, reason: String) throws {
@@ -198,6 +214,9 @@ func finishLocked(_ session: Session, reason: String) throws {
         notifyFailure("恢复睡眠失败；已停止重试")
         throw error
     }
+    // A failed sleep request must not turn successful restoration into recovery
+    // demand, or relaunch a watcher. Cleanup above makes this a one-shot action.
+    sleepAfterEndLocked(session, reason: reason)
 }
 
 func start() throws {

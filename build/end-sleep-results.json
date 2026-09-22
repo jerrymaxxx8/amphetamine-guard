@@ -1,0 +1,56 @@
+{
+  "closed_lid_hardware_test": "pending",
+  "replacement_observation": "Separate real replacement test skipped sleep because a new assertion was active; Amphetamine omitted its next Power Protect enable callback, so continuous replacement is not fully supported.",
+  "manual_end": {
+    "activeAssertion": false,
+    "amphetaminePID": 1047,
+    "conflictBlocked": false,
+    "lidClosed": false,
+    "markerExists": false,
+    "recoveryPending": false,
+    "session": null,
+    "sleepDisabled": false
+  },
+  "duplicate_stop_no_log_or_sleep_request": true,
+  "separate_new_session_started": true,
+  "override": {
+    "restored": true,
+    "observed_zero": true,
+    "ms_from_command_start": 118.992,
+    "ms_after_command": 99.412
+  },
+  "steady_measurement": {
+    "pid": 40978,
+    "seconds": 30.004,
+    "cpu_ms": 0.215,
+    "cpu_percent_one_core": 0.000718,
+    "disk_read_bytes": 0,
+    "disk_write_bytes": 0,
+    "interrupt_wakeups": 7,
+    "idle_wakeups": 3,
+    "physical_footprint_bytes": 4162088,
+    "steady_log_and_state_unchanged": true
+  },
+  "timer_end": {
+    "activeAssertion": false,
+    "amphetaminePID": 1047,
+    "conflictBlocked": false,
+    "lidClosed": false,
+    "markerExists": false,
+    "recoveryPending": false,
+    "session": null,
+    "sleepDisabled": false
+  },
+  "timer_elapsed_seconds": 60.455,
+  "events": [
+    "2026-09-22T09:44:58Z start token=1E50FB3F-692C-4DAB-819A-A1F4E98D6EEF owner=1047",
+    "2026-09-22T09:44:58Z ready token=1E50FB3F-692C-4DAB-819A-A1F4E98D6EEF pid=40939 launch=1",
+    "2026-09-22T09:44:58Z stop token=1E50FB3F-692C-4DAB-819A-A1F4E98D6EEF reason=PowerProtect-disable restored=0 retakes=0 stateSaved=true",
+    "2026-09-22T09:44:58Z end-sleep token=1E50FB3F-692C-4DAB-819A-A1F4E98D6EEF skipped=lid-open",
+    "2026-09-22T09:45:08Z start token=86980DB0-78A7-4325-B571-D100BC88EFBD owner=1047",
+    "2026-09-22T09:45:08Z ready token=86980DB0-78A7-4325-B571-D100BC88EFBD pid=40978 launch=1",
+    "2026-09-22T09:45:08Z retake token=86980DB0-78A7-4325-B571-D100BC88EFBD count=1 source=power-prefs-notify restored=1",
+    "2026-09-22T09:46:04Z stop token=86980DB0-78A7-4325-B571-D100BC88EFBD reason=PowerProtect-disable restored=0 retakes=1 stateSaved=true",
+    "2026-09-22T09:46:04Z end-sleep token=86980DB0-78A7-4325-B571-D100BC88EFBD skipped=lid-open"
+  ]
+}
