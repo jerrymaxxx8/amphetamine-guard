@@ -1,0 +1,102 @@
+--- a/powerProtect.applescript
++++ b/powerProtect.applescript
+@@ -1,81 +1,23 @@
+ -- ENABLE/DISABLE POWER PROTECT
+ on enableDisablePowerProtect(inputString)
+-	
+-	if powerProtectSudoFileExists() then
+-		
+-		set resultString to ""
+-		
+-		-- "ENABLE" MEANS TO ENABLE POWER PROTECT
+-		-- ENABLING POWER PROTECT MEANS DISABLING SLEEP WHEN THE MAC'S BUILT-IN DISPLAY IS CLOSED
+-		if inputString is "enable" then
+-			
+-			try
+-				
+-				-- IF THE SUDO OVERRIDE FILE HAS BEEN INSTALLED
+-				if powerProtectSudoFileExists() then
+-					
+-					-- EXECUTE THE COMMAND USING THE AUTHENTICATION-LESS METHOD
+-					«event sysoexec» "sudo pmset -a disablesleep 1"
+-					
+-				else
+-					
+-					-- EXECUTE THE COMMAND USING THE AUTHENTICATION METHOD
+-					«event sysoexec» "pmset -a disablesleep 1" with «class badm»
+-					
+-				end if
+-				
+-				set resultString to "success"
+-				
+-			on error
+-				
+-				set resultString to "fail"
+-				
+-			end try
+-			
+-			-- "DISABLE" MEANS TO DISABLE POWER PROTECT
+-			-- DISABLING POWER PROTECT MEANS ENABLING SLEEP WHEN THE MAC'S BUILT-IN DISPLAY IS CLOSED
+-		else if inputString is "disable" then
+-			
+-			-- RUN CHECK VIA PMSET COMMAND TO DETERMINE WHETHER SLEEP IS ENABLED/DISABLED
+-			set pmsetResult to «event sysoexec» "pmset -g | awk '/SleepDisabled/{print $2}'"
+-			
+-			-- IF SLEEP IS DISABLED
+-			if pmsetResult contains "1" then
+-				
+-				try
+-					
+-					-- IF THE SUDO OVERRIDE FILE HAS BEEN INSTALLED
+-					if powerProtectSudoFileExists() then
+-						
+-						-- EXECUTE THE COMMAND USING THE AUTHENTICATION-LESS METHOD
+-						«event sysoexec» "sudo pmset -a disablesleep 0"
+-						
+-					else
+-						
+-						-- EXECUTE THE COMMAND USING THE AUTHENTICATION METHOD
+-						«event sysoexec» "pmset -a disablesleep 0" with «class badm»
+-						
+-					end if
+-					
+-					set resultString to "success"
+-					
+-				on error
+-					
+-					set resultString to "fail"
+-					
+-				end try
+-				
+-			end if
+-			
+-		end if
+-		
+-	else
+-		
+-		return "success" -- return success if the power protect sudo override is not installed otherwise amphetamine will notify the user of the failure
+-		
+-	end if
+-	
+-	
++    set helperPath to POSIX path of (path to home folder) & "Library/Application Support/AmphetamineGuard/amphetamine-guard"
++    try
++        if inputString is "enable" then
++            do shell script quoted form of helperPath & " start"
++        else if inputString is "disable" then
++            do shell script quoted form of helperPath & " stop"
++        end if
++        return "success"
++    on error
++        -- Preserve sleep safety even if the local helper is unavailable.
++        if inputString is "disable" then
++            try
++                do shell script "/usr/bin/sudo -n /usr/bin/pmset -a disablesleep 0"
++                return "success"
++            end try
++        end if
++        return "fail"
++    end try
+ end enableDisablePowerProtect
+ 
+ -- INSTALL THE CONFIGURATION FILE TO MAKE POWER PROTECT AUTHENTICATION-LESS

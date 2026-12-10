@@ -1,87 +1,163 @@
-# Amphetamine 按会话合盖守护
+<div align="center">
 
-此程序接入已安装的 Amphetamine Power Protect，处理 UU 等程序将 `SleepDisabled` 改回 `0` 的情况。日常仍然用 Amphetamine 开始和结束合盖防休眠会话。
+# amphetamine-guard
 
-## 运行方式与资源约束
+**Keeps a closed-lid Mac awake for the whole Amphetamine session, even when a remote-access tool turns sleep back on.**
 
-- 没有合盖防休眠会话时，没有守护进程。LaunchAgent 的 `RunAtLoad=false`，由 Power Protect 的启用入口产生启动条件。
-- 开始时同时核对 Amphetamine 进程、进程启动时间和实际系统睡眠断言；用 `GlobalUniqueID` 区分不同会话。
-- 运行期间监听电源偏好通知、IOKit 事件和电源配置文件变化；另有约 10 秒、允许 2 秒调度容差的只读检查。
-- 电源偏好通知后最多进行几次短间隔复查，以覆盖 powerd 异步应用设置的时间差。没有通知时这个快速检查计时器不运行。
-- 正常稳定时不运行 shell、不重写设置、不写心跳日志；仅开始、结束、实际恢复和故障时写少量记录。
-- 事件日志在约 64 KiB 轮转，保留当前和上一份。
-- 只在确实发现保护被改为 `0` 时，使用已有的受限 sudo 规则执行一次 `pmset -a disablesleep 1`。
+An unofficial add-on for Amphetamine 5.x's Power Protect.
 
-## 冲突与退出
+[![For Amphetamine 5.x](https://img.shields.io/badge/for-Amphetamine%205.x-ff9a3c)](#requirements)
+[![macOS · Apple silicon](https://img.shields.io/badge/macOS-Apple%20silicon-1f2328?logo=apple&logoColor=white)](#requirements)
+[![Swift 5](https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white)](src/main.swift)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2da44e)](LICENSE)
 
-正常、间隔发生的恢复没有整场累计次数上限。为阻止持续密集争抢，最多允许滚动 10 秒内恢复 5 次、60 秒内恢复 10 次；超过任一上限会恢复正常睡眠并停止守护，尝试显示本地通知。
+**English** · [简体中文](README_zh.md)
 
-失败标记不属于 launchd 启动条件，不会为它保留后台进程。同一 Amphetamine 会话的自动再次启用不能清掉限制；用户结束后开始新会话，新的断言标识会使保护恢复。计数在异常重启后保留，守护本身同一会话反复崩溃也会停止重启。
+[The problem](#the-problem) · [How it works](#how-it-works) · [Install](#install) · [Limitations](#known-limitations) · [Amphetamine 6](#amphetamine-6-and-macos-27)
 
-会话结束时先恢复 `SleepDisabled=0` 并清理会话记录，再在控制锁内复查本次启动标识、当前 Amphetamine 断言、盖子状态和睡眠开关：
+</div>
 
-- 仍然合盖、没有活动 Amphetamine 断言或新会话记录时，调用一次系统睡眠接口。
-- 开盖时不主动睡眠，恢复系统原有的闲置熄屏和睡眠策略。
-- 状态未知、仍有活动断言、已有新会话记录、正在替换旧会话或启动失败时，不主动请求睡眠。
-- 结束检查没有常驻计时器，不重试睡眠请求，仅新增一条结束结果日志。日志中的 `requested result=0` 表示系统接受请求，实际完成睡眠仍需以 powerd 日志为准。
+> [!NOTE]
+> This project is not affiliated with or endorsed by Amphetamine or its developer. Amphetamine™ and PowerProtect are trademarks of William Gustafson. This repository contains no part of the Amphetamine app.
 
-睡眠使用 Apple 的 [IOPMSleepSystem](https://developer.apple.com/documentation/iokit/1557121-iopmsleepsystem)，可由当前控制台用户调用，不增加 sudo 权限。请求前再次读取状态，但外部应用和盖子事件不受本程序的锁控制，不能承诺消除所有微小时序竞争。
+## The problem
 
-Amphetamine 进程退出、原断言消失、严重温度状态或电池低至 10% 也会结束保护；Amphetamine 原有的更早低电量结束设置仍由 Amphetamine 自己执行。主动睡眠限定在确认会话结束的路径，冲突上限和其他故障退出仍以释放睡眠开关为主。
+[Amphetamine](https://apps.apple.com/app/id937984704) can keep a MacBook awake with its lid closed (Closed-Display Mode). Its optional [Power Protect](https://github.com/x74353/Amphetamine-Power-Protect) script does this by running `pmset -a disablesleep 1` when a session starts and `disablesleep 0` when it ends.
 
-`SleepDisabled` 是全机共享开关，无法标识属于哪个应用。本实现遵循原 Power Protect 的结束恢复 `0` 规则，适用于当前由 Amphetamine 管理合盖会话的用法。
+`SleepDisabled` is a single setting shared by the whole Mac. Some remote-access tools, such as UU Remote, periodically set it back to `0`. The Mac then sleeps with the lid closed in the middle of a session, and the remote connection drops.
 
-## 已做验证
+amphetamine-guard watches that setting during the session and turns it back on.
 
-- 真实启用/停止入口、会话到期退出、不同会话的断言标识。
-- 用一次真实 `pmset` 覆盖模拟 UU 的同类修改，并测量恢复时间。
-- 仅强制终止本程序，验证 launchd 重启及预算保留。
-- 注入测试会话的此前冲突历史，再进行一次真实覆盖，验证上限、重复启用拒绝、拒绝时不重复写日志、新会话正常恢复。
-- 预算单元检查：滚动窗口、重启保留、1000 次间隔重连不受整场次数限制。
-- 稳态 CPU、内核进程写盘计数，以及日志和状态文件内容不变。
-- 结束策略检查：合盖仅一次请求、开盖不请求、未知状态不请求、最后复查发现新会话/开盖时取消、请求失败不重试；未知身份的活动断言不当作会话结束。
+| | Power Protect alone | With amphetamine-guard |
+| :-- | :-- | :-- |
+| Another app sets `SleepDisabled=0` | The Mac sleeps with the lid closed | Restored to `1`; about 80 ms in testing |
+| An app keeps fighting over the setting | n/a | Gives up after 5 restores in 10 s or 10 in 60 s, and turns sleep back on |
+| Session ends with the lid closed | Took about 10 minutes to sleep in testing | Asks macOS to sleep once |
+| Background cost | none | No process between sessions; during one, about 0.0004% of a CPU core and no disk writes in a 90 s sample |
 
-原有实机结果保存在 `build/integration-results.json` 和 `build/timer-energy-results.json`。此次结束逻辑的开盖手动结束、重复停止、独立新会话、定时到期及资源采样，由 `tests/end_sleep.py` 执行，结果保存在 `build/end-sleep-results.json`。资源数字是短时进程测量，不代表整机耗电瓦数。
+## How it works
 
-2026-09-22 16:31–17:01 的旧版真实合盖测试中，8 次远程连接成功，3 次 UU 定期覆盖均被恢复；会话结束恢复 `0` 后却延迟约 10 分钟才睡眠，因此增加上述一次性睡眠请求。修复版本的真实合盖到期入睡、系统重启后的使用仍需人工联动验证；网络或 UU 服务端故障不属于这个守护处理的范围。
-
-本轮另发现 Amphetamine 启动回调的限制：极短间隔结束后重开、以及直接用脚本替换活动会话时，App 虽建立了新睡眠断言，却可能不调用 Power Protect 的 `enable` 入口，新守护因此未启动。17:43:28 的替换测试中，新断言正确阻止了旧会话发出主动睡眠请求，但不能据此宣称连续会话已完整受保护。日志只能确认遗漏发生在 App 调用入口之前，内部原因尚未确定；没有通过新增无会话常驻监控来掩盖这一限制。
-
-## 安装位置和状态查询
-
-- 程序及事件日志：`~/Library/Application Support/AmphetamineGuard/`
-- 按需启动项：`~/Library/LaunchAgents/local.amphetamine.session-guard.plist`
-- 已接入的脚本：`~/Library/Application Scripts/com.if.Amphetamine/powerProtect.scpt`
-- 原脚本备份：本项目 `backups/powerProtect.original.scpt`，以及安装目录 `original/powerProtect.scpt`。
-- 现有 `/etc/sudoers.d/amphetamine_PowerProtect` 未作修改。
-
-只读查看：
-
-```sh
-"$HOME/Library/Application Support/AmphetamineGuard/amphetamine-guard" status
+```mermaid
+flowchart LR
+    A["Amphetamine session<br/>starts"] -->|enable| P["powerProtect.scpt<br/>(patched)"]
+    P -->|start| G["guard<br/>(LaunchAgent)"]
+    G -->|"SleepDisabled = 1"| S(("macOS power<br/>settings"))
+    U["Remote-access tool"] -.->|"sets 0"| S
+    S -.->|"change notification"| G
+    E["Session ends"] -->|disable| P
+    P -->|stop| G
+    G -->|"restore 0, sleep once<br/>if the lid is closed"| S
 ```
 
-若出现 `recoveryPending=true`，表示曾恢复失败而保留了记录；结束 Amphetamine 会话后，手动执行本程序 `stop` 会再次尝试恢复。程序不会为这类失败无休止执行命令。
+- **On demand only.** The patched Power Protect script calls `amphetamine-guard start` when Amphetamine enables Power Protect and `stop` when it disables it. The LaunchAgent has `RunAtLoad=false` and runs the guard only while a session file exists, so nothing runs between sessions.
+- **One session at a time.** On start, the guard checks the Amphetamine process, its start time and its actual sleep assertion, and identifies the session by the assertion's `GlobalUniqueID`.
+- **Watching.** During a session it listens for power-preference notifications, IOKit events and changes to the power settings file. A read-only check also runs every 10 seconds as a fallback. In a steady state it runs no shell commands and writes nothing.
+- **Restoring.** Only when it actually finds `SleepDisabled=0`, it runs `pmset -a disablesleep 1` once, through the sudo rule Power Protect already installed. It adds no new privileges.
+- **Limits.** Spaced-out restores are unlimited. More than 5 restores in 10 seconds or 10 in 60 seconds means another app is fighting over the setting: the guard restores normal sleep, stops, and tries to show a notification. A new session resets the limit; the same session cannot.
+- **Ending.** When the session ends, the guard restores `SleepDisabled=0`. If the lid is still closed and no Amphetamine assertion or newer session exists, it calls [`IOPMSleepSystem`](https://developer.apple.com/documentation/iokit/1557121-iopmsleepsystem) once. With the lid open, in an unknown state or after a failure, it does not request sleep.
+- **Safety exits.** The guard also ends protection when Amphetamine quits, its assertion disappears, the Mac reaches a critical temperature or the battery drops to 10%.
 
-## 回滚和重新构建
+The full design, in Chinese, is in [docs/DESIGN_zh.md](docs/DESIGN_zh.md). The change to Power Protect's script is in [patches/powerProtect.diff](patches/powerProtect.diff).
 
-回滚前结束 Amphetamine 会话，然后在本项目目录执行：
+## Requirements
+
+- An Apple silicon MacBook with **Amphetamine 5.x** from the Mac App Store.
+- Amphetamine's **Power Protect** installed. It provides `~/Library/Application Scripts/com.if.Amphetamine/powerProtect.scpt` and the sudo rule `/etc/sudoers.d/amphetamine_PowerProtect`.
+- The Command Line Tools (`xcode-select --install`) and the system `python3`.
+
+## Install
+
+End any Amphetamine session first. Every script refuses to run during a session.
 
 ```sh
-python3 rollback.py
-```
+git clone https://github.com/jerrymaxxx8/amphetamine-guard.git
+cd amphetamine-guard
 
-回滚恢复原 Power Protect 脚本、卸载启动项，并将守护文件和日志移到本项目备份目录保留。
-
-重新编译：
-
-```sh
+# 1. Build the guard and run its self-tests
+mkdir -p build
 xcrun swiftc -O -swift-version 5 -import-objc-header src/Native.h \
   -module-cache-path /private/tmp/amphetamine-guard-swift-cache \
   src/Policy.swift src/main.swift -o build/amphetamine-guard
 ./build/amphetamine-guard self-test
+
+# 2. Generate the patched Power Protect script and the LaunchAgent for this account
+python3 prepare.py
+
+# 3. Install
+python3 install.py
 ```
 
-`update.py` 仅更新已安装且当前无会话的守护，更新前验证原脚本备份、接入脚本未被另行修改及二进制签名。App 或 Power Protect 将来升级可能覆盖接入脚本，届时需重新核对。
+`install.py` installs only if Power Protect's script is byte-identical to `backups/powerProtect.original.scpt`, the unmodified script from Power Protect for Amphetamine 5.x. It keeps a copy of that original, and removes what it created if a step fails. It does not touch the sudo rule.
 
-电源偏好事件名来自 [Apple IOKitUser](https://github.com/apple-oss-distributions/IOKitUser/blob/main/pwr_mgt.subproj/IOPMEnergyPrefs.c) 的实现。它是实现约定，可能随 macOS 变化，因此保留文件和低频检查作为后备。
+| What | Where |
+| :-- | :-- |
+| Guard and its event log | `~/Library/Application Support/AmphetamineGuard/` |
+| LaunchAgent | `~/Library/LaunchAgents/local.amphetamine.session-guard.plist` |
+| Patched script | `~/Library/Application Scripts/com.if.Amphetamine/powerProtect.scpt` |
+| Original script | `original/powerProtect.scpt` in the guard's folder, and `backups/` here |
+
+### Check, update, remove
+
+```sh
+# Read-only status
+"$HOME/Library/Application Support/AmphetamineGuard/amphetamine-guard" status
+
+# Update an installed guard after rebuilding (step 1)
+python3 update.py
+
+# Restore the original Power Protect script and remove the guard
+python3 rollback.py
+```
+
+`rollback.py` moves the removed guard and its logs into `backups/removed-guard-<time>/` instead of deleting them. If `status` shows `recoveryPending=true`, a restore failed earlier: end the session and run the guard's `stop` to retry.
+
+## Known limitations
+
+- **Quick restarts.** If a session ends and a new one starts within a very short time, or a script replaces a running session, Amphetamine creates the new assertion but may not call Power Protect's `enable` handler, so the guard does not start for that session. The cause is inside Amphetamine and has not been worked around.
+- **A shared switch.** `SleepDisabled` cannot record which app set it. Like the original Power Protect, the guard sets it to `0` when the session ends.
+- **Races.** The guard rechecks its state before asking macOS to sleep, but other apps and lid events are not under its lock, so very small timing races remain possible.
+- **Not covered.** Network or remote-service failures are outside what the guard handles.
+
+## Testing
+
+`./build/amphetamine-guard self-test` checks the restore limits, persistence across restarts, 1,000 spaced reconnects, and the end-of-session sleep decisions.
+
+Scripts in `tests/` exercised the installed guard on a real Mac. Their results are in `build/*.json`:
+
+- enabling and stopping from Amphetamine, sessions expiring, and different sessions' assertions;
+- a real `pmset` write imitating a remote-access tool: restored 61 ms after the write;
+- killing only the guard, to check that launchd restarts it and keeps its limits;
+- the restore limits, refusal to re-enable, and recovery in a new session;
+- steady-state CPU use, kernel disk-write counts, and unchanged logs and state files;
+- end-of-session sleep with the lid open, repeated stops, new sessions and timed expiry.
+
+In a 30-minute closed-lid test on 22 September 2026, all 8 remote connections succeeded and all 3 periodic overrides by UU Remote were restored. A full closed-lid run that ends by expiry and sleeps, and use after a system restart, still need manual verification.
+
+## Amphetamine 6 and macOS 27
+
+The developer has rebuilt Amphetamine for macOS 27 as **Amphetamine 6**, in TestFlight beta as of December 2026, with a new [PowerProtect 3](https://github.com/x74353/Amphetamine#powerprotect-for-amphetamine-6-). PowerProtect 3 is a background service that runs as an administrator: about once a second it checks whether Amphetamine holds a PowerProtect assertion and sets `disablesleep` to match.
+
+- PowerProtect 3 no longer uses `powerProtect.scpt`, so **amphetamine-guard does nothing with Amphetamine 6**.
+- Because it rechecks every second, PowerProtect 3 may already handle tools that reset the setting. This has not been tested here.
+
+If you move to Amphetamine 6, end any session and run `python3 rollback.py` first.
+
+## Layout
+
+```
+src/            the guard (Swift): main.swift, Policy.swift (restore limits and end-of-session rules)
+prepare.py      generates the patched script and the LaunchAgent into build/
+install.py      first installation       update.py   replaces an installed guard
+rollback.py     restores the original
+patches/        the change to Power Protect's script, as a diff
+backups/        the original Power Protect script (source and compiled) and its license
+tests/          measurement and integration scripts
+build/          test results (*.json) and the generated script; binaries are not committed
+docs/           the full design notes (Chinese)
+```
+
+## License and credits
+
+amphetamine-guard is released under the [MIT License](LICENSE).
+
+The original Power Protect script in `backups/`, and the parts of `build/powerProtect.applescript` taken from it, are © 2023 William Gustafson under the MIT License ([backups/LICENSE-PowerProtect](backups/LICENSE-PowerProtect)).
