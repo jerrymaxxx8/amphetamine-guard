@@ -109,6 +109,8 @@ python3 update.py
 python3 rollback.py
 ```
 
+`update.py` 只替换守护程序本身，并且要求已安装的脚本与 `build/powerProtect.scpt` 逐字节一致。在不同 macOS 版本上编译出的脚本字节会不同，所以重新 clone 后 `update.py` 会拒绝运行，此时请先执行 `rollback.py`，再执行 `install.py`。
+
 `rollback.py` 不会直接删除，而是把移除的守护程序和日志移到 `backups/removed-guard-<时间>/`。如果 `status` 显示 `recoveryPending=true`，说明之前有一次恢复失败：结束会话后执行守护程序的 `stop` 即可重试。
 
 ## 已知限制

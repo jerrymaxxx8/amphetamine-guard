@@ -109,6 +109,8 @@ python3 update.py
 python3 rollback.py
 ```
 
+`update.py` replaces only the guard binary, and only if the installed script is byte-identical to `build/powerProtect.scpt`. A script compiled on another macOS version differs in bytes, so after a fresh clone `update.py` refuses; run `rollback.py` and then `install.py` instead.
+
 `rollback.py` moves the removed guard and its logs into `backups/removed-guard-<time>/` instead of deleting them. If `status` shows `recoveryPending=true`, a restore failed earlier: end the session and run the guard's `stop` to retry.
 
 ## Known limitations
