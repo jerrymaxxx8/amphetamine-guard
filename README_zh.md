@@ -142,7 +142,8 @@ prepare.py      在 build/ 中生成修改后的脚本和 LaunchAgent
 install.py      首次安装                 update.py   替换已安装的守护程序
 rollback.py     恢复原状
 patches/        对 Power Protect 脚本的改动（diff）
-backups/        原始 Power Protect 脚本（源码和编译版）及其许可证
+backups/        Power Protect 的已安装原件：原始脚本（源码和编译版）、
+                sudo 规则（sudoers.d/，未修改，仅供参考）及其许可证
 tests/          测量与集成测试脚本
 build/          测试结果（*.json）和生成的脚本；编译产物不提交
 docs/           完整设计说明

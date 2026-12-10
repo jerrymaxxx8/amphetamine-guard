@@ -142,7 +142,8 @@ prepare.py      generates the patched script and the LaunchAgent into build/
 install.py      first installation       update.py   replaces an installed guard
 rollback.py     restores the original
 patches/        the change to Power Protect's script, as a diff
-backups/        the original Power Protect script (source and compiled) and its license
+backups/        Power Protect as installed: the original script (source and compiled),
+                its sudo rule (sudoers.d/, unchanged, for reference) and its license
 tests/          measurement and integration scripts
 build/          test results (*.json) and the generated script; binaries are not committed
 docs/           the full design notes (Chinese)
