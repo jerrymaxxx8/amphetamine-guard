@@ -37,17 +37,7 @@ amphetamine-guard 在会话期间盯着这个设置，被改掉就改回来。
 
 ## 工作原理
 
-```mermaid
-flowchart LR
-    A["Amphetamine 会话<br/>开始"] -->|enable| P["powerProtect.scpt<br/>（已修改）"]
-    P -->|start| G["守护程序<br/>（LaunchAgent）"]
-    G -->|"SleepDisabled = 1"| S(("macOS<br/>电源设置"))
-    U["远程控制软件"] -.->|"改成 0"| S
-    S -.->|"变化通知"| G
-    E["会话结束"] -->|disable| P
-    P -->|stop| G
-    G -->|"恢复 0；若仍合盖，<br/>请求一次睡眠"| S
-```
+<p align="center"><img src="docs/assets/how-it-works_zh.svg" alt="流程：Amphetamine 开始会话，修改后的 Power Protect 脚本启动守护程序；其他程序改回设置时守护程序恢复；会话结束时恢复 0，若仍合盖则请求一次睡眠" width="100%"></p>
 
 - **按需运行：** 修改后的 Power Protect 脚本在 Amphetamine 启用 Power Protect 时调用 `amphetamine-guard start`，停用时调用 `stop`。LaunchAgent 的 `RunAtLoad=false`，只在会话记录文件存在时运行守护程序，会话之间没有任何进程。
 - **识别会话：** 启动时核对 Amphetamine 进程、进程启动时间和实际的睡眠断言，并用断言的 `GlobalUniqueID` 区分不同会话。

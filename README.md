@@ -37,17 +37,7 @@ amphetamine-guard watches that setting during the session and turns it back on.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["Amphetamine session<br/>starts"] -->|enable| P["powerProtect.scpt<br/>(patched)"]
-    P -->|start| G["guard<br/>(LaunchAgent)"]
-    G -->|"SleepDisabled = 1"| S(("macOS power<br/>settings"))
-    U["Remote-access tool"] -.->|"sets 0"| S
-    S -.->|"change notification"| G
-    E["Session ends"] -->|disable| P
-    P -->|stop| G
-    G -->|"restore 0, sleep once<br/>if the lid is closed"| S
-```
+<p align="center"><img src="docs/assets/how-it-works.svg" alt="Flow: Amphetamine starts a session, the patched Power Protect script starts the guard, the guard restores SleepDisabled when another app resets it, and on session end restores 0 and sleeps once if the lid is closed" width="100%"></p>
 
 - **On demand only.** The patched Power Protect script calls `amphetamine-guard start` when Amphetamine enables Power Protect and `stop` when it disables it. The LaunchAgent has `RunAtLoad=false` and runs the guard only while a session file exists, so nothing runs between sessions.
 - **One session at a time.** On start, the guard checks the Amphetamine process, its start time and its actual sleep assertion, and identifies the session by the assertion's `GlobalUniqueID`.

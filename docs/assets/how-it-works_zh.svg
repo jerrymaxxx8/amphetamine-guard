@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="386" viewBox="0 0 1000 386" font-family="-apple-system, BlinkMacSystemFont, &#x27;PingFang SC&#x27;, &#x27;Hiragino Sans GB&#x27;, &#x27;Microsoft YaHei&#x27;, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
+<rect x="0.5" y="0.5" width="999" height="385" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="500.0" y="40" text-anchor="middle" font-size="19" font-weight="600" fill="#1f2328">amphetamine-guard 如何让合盖会话保持唤醒</text>
+<text x="24" y="104.0" font-size="14" font-weight="600" fill="#57606a">会话开始</text>
+<rect x="140" y="70" width="180" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="230.0" y="94" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2328">Amphetamine</text>
+<text x="230.0" y="114" text-anchor="middle" font-size="12" fill="#57606a">开始会话</text>
+<line x1="323" y1="99.0" x2="351" y2="99.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="354" y="70" width="180" height="58" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+<text x="444.0" y="94" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0a3069">powerProtect.scpt</text>
+<text x="444.0" y="114" text-anchor="middle" font-size="12" fill="#57606a">已修改：调用守护程序</text>
+<line x1="537" y1="99.0" x2="565" y2="99.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="568" y="70" width="180" height="58" rx="8" fill="#fff1e5" stroke="#fb8f44" stroke-width="1.5"/>
+<text x="658.0" y="94" text-anchor="middle" font-size="14.5" font-weight="600" fill="#762c00">守护程序 start</text>
+<text x="658.0" y="114" text-anchor="middle" font-size="12" fill="#57606a">由 LaunchAgent 运行</text>
+<line x1="751" y1="99.0" x2="779" y2="99.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="782" y="70" width="180" height="58" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.5"/>
+<text x="872.0" y="94" text-anchor="middle" font-size="14.5" font-weight="600" fill="#116329">SleepDisabled = 1</text>
+<text x="872.0" y="114" text-anchor="middle" font-size="12" fill="#57606a">Mac 保持唤醒</text>
+<line x1="20" y1="154" x2="980" y2="154" stroke="#eaeef2"/>
+<text x="24" y="196.0" font-size="14" font-weight="600" fill="#57606a">会话进行中</text>
+<rect x="140" y="162" width="180" height="58" rx="8" fill="#ffebe9" stroke="#ff8182" stroke-width="1.5"/>
+<text x="230.0" y="186" text-anchor="middle" font-size="14.5" font-weight="600" fill="#82071e">远程控制软件</text>
+<text x="230.0" y="206" text-anchor="middle" font-size="12" fill="#57606a">把 SleepDisabled 改成 0</text>
+<line x1="323" y1="191.0" x2="351" y2="191.0" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a)"/>
+<rect x="354" y="162" width="180" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="444.0" y="186" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2328">变化通知</text>
+<text x="444.0" y="206" text-anchor="middle" font-size="12" fill="#57606a">电源偏好 / IOKit / 文件</text>
+<line x1="537" y1="191.0" x2="565" y2="191.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="568" y="162" width="180" height="58" rx="8" fill="#fff1e5" stroke="#fb8f44" stroke-width="1.5"/>
+<text x="658.0" y="186" text-anchor="middle" font-size="14.5" font-weight="600" fill="#762c00">守护程序恢复</text>
+<text x="658.0" y="206" text-anchor="middle" font-size="12" fill="#57606a">pmset disablesleep 1</text>
+<line x1="751" y1="191.0" x2="779" y2="191.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="782" y="162" width="180" height="58" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.5"/>
+<text x="872.0" y="186" text-anchor="middle" font-size="14.5" font-weight="600" fill="#116329">SleepDisabled = 1</text>
+<text x="872.0" y="206" text-anchor="middle" font-size="12" fill="#57606a">测试中约 80 毫秒</text>
+<line x1="20" y1="246" x2="980" y2="246" stroke="#eaeef2"/>
+<text x="24" y="288.0" font-size="14" font-weight="600" fill="#57606a">会话结束</text>
+<rect x="140" y="254" width="180" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="230.0" y="278" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f2328">Amphetamine</text>
+<text x="230.0" y="298" text-anchor="middle" font-size="12" fill="#57606a">结束会话</text>
+<line x1="323" y1="283.0" x2="351" y2="283.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="354" y="254" width="180" height="58" rx="8" fill="#ddf4ff" stroke="#54aeff" stroke-width="1.5"/>
+<text x="444.0" y="278" text-anchor="middle" font-size="14.5" font-weight="600" fill="#0a3069">powerProtect.scpt</text>
+<text x="444.0" y="298" text-anchor="middle" font-size="12" fill="#57606a">调用守护程序 stop</text>
+<line x1="537" y1="283.0" x2="565" y2="283.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="568" y="254" width="180" height="58" rx="8" fill="#fff1e5" stroke="#fb8f44" stroke-width="1.5"/>
+<text x="658.0" y="278" text-anchor="middle" font-size="14.5" font-weight="600" fill="#762c00">守护程序 stop</text>
+<text x="658.0" y="298" text-anchor="middle" font-size="12" fill="#57606a">恢复 SleepDisabled = 0</text>
+<line x1="751" y1="283.0" x2="779" y2="283.0" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="782" y="254" width="180" height="58" rx="8" fill="#dafbe1" stroke="#4ac26b" stroke-width="1.5"/>
+<text x="872.0" y="278" text-anchor="middle" font-size="14.5" font-weight="600" fill="#116329">仍然合盖？</text>
+<text x="872.0" y="298" text-anchor="middle" font-size="12" fill="#57606a">请求一次睡眠</text>
+<text x="500.0" y="368" text-anchor="middle" font-size="12.5" fill="#57606a">恢复过于频繁（10 秒内超过 5 次或 60 秒内超过 10 次）时，守护程序恢复正常睡眠并退出。</text>
+</svg>
